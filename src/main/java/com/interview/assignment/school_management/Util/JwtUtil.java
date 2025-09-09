@@ -23,9 +23,7 @@ public class JwtUtil {
             @Value("${jwt.secret}") String secret,
             @Value("${jwt.expiration}") long expiration
     ) {
-        System.out.println("SECRET_KEY=======>>>>> "+ secret);
         this.key = Keys.hmacShaKeyFor(secret.getBytes(StandardCharsets.UTF_8));
-        System.out.println("SECRET_KEY_AFTER_SIGNINGWITH_ALGO=======>>>>> "+ this.key);
         this.expiration = expiration;
     }
 

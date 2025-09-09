@@ -21,13 +21,11 @@ public class TeacherService {
     private final TeacherRepository teacherRepository;
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
-//    private final KafkaTemplate<String, String> kafkaTemplate;
 
     public TeacherService(TeacherRepository teacherRepository, UserRepository userRepository, ModelMapper modelMapper) {
         this.teacherRepository = teacherRepository;
         this.userRepository = userRepository;
         this.modelMapper = modelMapper;
-//        this.kafkaTemplate = kafkaTemplate;
     }
 
     @Cacheable(value = "teachers")
@@ -55,7 +53,6 @@ public class TeacherService {
                 .user(user)
                 .build();
         Teacher saved = teacherRepository.save(teacher);
-//        kafkaTemplate.send("teacher-events", "Teacher created: " + saved.getId());
         return convertToDTO(saved);
     }
 

@@ -1,6 +1,12 @@
 package com.interview.assignment.school_management.entity;
 
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.GenerationType;
+import jakarta.persistence.Id;
+import lombok.*;
+
 @Entity
 @Getter
 @Setter
@@ -8,9 +14,10 @@ package com.interview.assignment.school_management.entity;
 @AllArgsConstructor
 @Builder
 public class Department {
-    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
     private String name;
-    private String Code;
-    private String description
+    private String code;
+    private String description;
 }

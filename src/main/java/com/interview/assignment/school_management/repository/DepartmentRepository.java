@@ -1,6 +1,11 @@
 package com.interview.assignment.school_management.repository;
 
 import com.interview.assignment.school_management.entity.Department;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface DepartmentRepository implements JpaRepository<Department, int>{
+import java.util.Optional;
+
+public interface DepartmentRepository extends JpaRepository<Department, Long> {
+
+    Optional<Department> findByCode(String code);
 }

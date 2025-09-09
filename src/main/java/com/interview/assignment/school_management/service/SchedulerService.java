@@ -22,7 +22,7 @@ public class SchedulerService {
 
     // Daily report at midnight
 //    @Scheduled(cron = "0 0 0 * * ?")
-    @Scheduled(initialDelay = 10000, fixedDelay = 10000)  // for every 10 sec report generation for testing purpose
+    @Scheduled(initialDelay = 10000, fixedDelay = 100000)  // for every 10 sec report generation for testing purpose
     public void generateDailyReport() {
 
         long studentCount = studentRepository.count();

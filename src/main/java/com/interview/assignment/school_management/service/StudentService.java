@@ -21,13 +21,11 @@ public class StudentService {
     private final StudentRepository studentRepository;
     private final UserRepository userRepository;
     private final ModelMapper modelMapper;
-//    private final KafkaTemplate<String, String> kafkaTemplate;
 
     public StudentService(StudentRepository studentRepository, UserRepository userRepository, ModelMapper modelMapper) {
         this.studentRepository = studentRepository;
         this.userRepository = userRepository;
         this.modelMapper = modelMapper;
-//        this.kafkaTemplate = kafkaTemplate;
     }
 
     @Cacheable(value = "students")
@@ -61,8 +59,6 @@ public class StudentService {
 
         Student saved = studentRepository.save(student);
 
-        // Produce Kafka event
-//        kafkaTemplate.send("student-events", "Student created: " + saved.getId());
         return convertToDTO(saved);
     }
 
@@ -103,4 +99,3 @@ public class StudentService {
         return dto;
     }
 }
-// need to see the chachePut for update api and orElseThrow me kya error bhijwama hai

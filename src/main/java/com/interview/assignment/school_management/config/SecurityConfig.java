@@ -20,9 +20,6 @@ import org.springframework.security.web.authentication.UsernamePasswordAuthentic
 @Configuration
 public class SecurityConfig {
 
-
-//    private JwtAuthFilter jwtAuthFilter;
-
     @Bean
     public UserDetailsService userDetailsService(UserRepository userRepository) {
         return username -> {
@@ -50,13 +47,14 @@ public class SecurityConfig {
         http.
                 csrf(csrf-> csrf.disable())
                         .authorizeHttpRequests(auth-> auth
-                                .requestMatchers("/api/auth/**").permitAll()
+                                .requestMatchers("/api/auth/**", "/h2-console/**","/api/department").permitAll()
                                 .requestMatchers("/api/students/**").hasRole("STUDENT")
                                 .requestMatchers("/api/teachers/**").hasRole("TEACHER")
                                 .anyRequest().authenticated()
                         )
                 .sessionManagement(sm -> sm.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .addFilterBefore(jwtRequestFilter, UsernamePasswordAuthenticationFilter.class);
+        http.headers(headers -> headers.frameOptions(frame -> frame.sameOrigin()));
         return http.build();
     }
 }
